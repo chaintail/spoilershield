@@ -255,3 +255,7 @@ document.getElementById('fixture-label').textContent = FIXTURE_META.label;
 document.getElementById('data-notice').textContent = FIXTURE_META.dataNotice;
 narrator.reset();
 clock.start();
+
+// Test/demo-driver hook: lets integration tooling wait on exact broadcast
+// positions instead of guessing with sleeps.
+window.__spoilershield = { clock, viewers: { A, B } };
