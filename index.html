@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SpoilerShield — every goal at your moment</title>
+<meta name="description" content="Your stream is behind. Your phone isn't. SpoilerShield syncs every notification, reaction and group-chat message to your personal stream delay — calibrated with one tap." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡</text></svg>" />
+<link rel="stylesheet" href="css/fonts.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">🛡</span>
+    <div>
+      <h1>SpoilerShield</h1>
+      <p class="tagline">Your stream is behind. Your phone isn't. Fix it with one tap.</p>
+    </div>
+  </div>
+  <div class="fixture-chip">
+    <span id="fixture-label"></span>
+    <span class="notice" id="data-notice"></span>
+  </div>
+  <div class="controls">
+    <div class="speed-group" role="group" aria-label="Playback speed">
+      <button type="button" data-speed="1" class="active">1×</button>
+      <button type="button" data-speed="2">2×</button>
+      <button type="button" data-speed="4">4×</button>
+    </div>
+    <button type="button" id="restart" class="ghost">↺ Restart</button>
+    <label class="autopilot-label"><input type="checkbox" id="autopilot" checked /> Auto-pilot demo</label>
+  </div>
+</header>
+
+<p class="narrator" id="narrator" aria-live="polite"></p>
+
+<div class="rail" aria-label="Match timeline: ground truth vs each viewer's stream position">
+  <div class="rail-legend">
+    <span class="lg lg-truth">TxLINE ground truth</span>
+    <span class="lg lg-a">🏟 Maya's screen</span>
+    <span class="lg lg-b">🛋 Sam's screen</span>
+    <span class="lg lg-held">● held for Sam</span>
+  </div>
+  <div class="rail-track" id="rail-track">
+    <div class="rail-held" id="rail-held"></div>
+    <span class="playhead truth" id="head-truth"><i>TxLINE</i></span>
+    <span class="playhead pa" id="head-a"><i>🏟</i></span>
+    <span class="playhead pb" id="head-b"><i>🛋</i></span>
+  </div>
+</div>
+
+<main id="viewers" class="viewers"></main>
+
+<footer class="foot">
+  <p><strong>How it works:</strong> a TxLINE-shaped feed is ground truth. Every notification, chat message
+  and reaction is stamped with its <em>match-clock</em> moment — not the wall-clock — and a per-viewer
+  scheduler releases it when <em>your</em> screen reaches that moment. One tap on any goal notification
+  ("this just happened on my screen") measures your real delay.</p>
+  <p class="foot-note">Demo runs a time-compressed synthetic fixture (labelled above) through the exact
+  code path a live TxLINE SSE stream would take — see <code>js/source.js</code>.
+  Open the repo: <a href="https://github.com/chaintail/spoilershield">github.com/chaintail/spoilershield</a></p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
